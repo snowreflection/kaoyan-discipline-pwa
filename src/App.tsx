@@ -15,6 +15,7 @@ import type {
 import { createEmptyRecord, createId, todayKey } from './services/defaults'
 import { pullFromGithub, pushToGithub } from './services/githubSync'
 import { clearAppData, loadAppData, saveAppData } from './services/repository'
+import { clearRememberedPassphrase, loadRememberedPassphrase, saveRememberedPassphrase } from './services/secrets'
 
 type TabId = 'today' | 'review' | 'stats' | 'settings'
 
@@ -109,6 +110,9 @@ function App() {
       .then((data) => {
         const hydrated = ensureTodayRecord(data)
         setAppData(hydrated)
+        if (hydrated.settings.rememberPassphrase) {
+          setPassphrase(loadRememberedPassphrase())
+        }
         return saveAppData(hydrated)
       })
       .catch(() => {
@@ -187,6 +191,12 @@ function App() {
   const saveSettingsAndUpload = async () => {
     if (!appData) {
       return
+    }
+
+    if (appData.settings.rememberPassphrase) {
+      saveRememberedPassphrase(passphrase)
+    } else {
+      clearRememberedPassphrase()
     }
 
     const stamped = { ...appData, updatedAt: new Date().toISOString() }
@@ -294,6 +304,7 @@ function App() {
         path: 'data/kaoyan-discipline.encrypted.json',
         token: '',
         passphraseHint: '',
+        rememberPassphrase: false,
         reminderHour: 22,
         minimumMinutes: 480,
       },
@@ -609,6 +620,23 @@ function App() {
                 onChange={(event) => setPassphrase(event.target.value)}
                 placeholder="不会上传，只用于本机加解密"
               />
+            </label>
+            <label className="checkbox-setting">
+              <input
+                checked={appData.settings.rememberPassphrase}
+                onChange={(event) => {
+                  const rememberPassphrase = event.target.checked
+                  if (!rememberPassphrase) {
+                    clearRememberedPassphrase()
+                  }
+                  setAppData({
+                    ...appData,
+                    settings: { ...appData.settings, rememberPassphrase },
+                  })
+                }}
+                type="checkbox"
+              />
+              记住本机口令，下次自动填写
             </label>
             <label>
               最低学习分钟

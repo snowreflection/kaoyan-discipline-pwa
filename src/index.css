@@ -323,6 +323,19 @@ small {
   font-weight: 700;
 }
 
+.settings-grid .checkbox-setting {
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  min-height: 48px;
+  color: var(--text);
+}
+
+.checkbox-setting input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+}
+
 .subject-bar {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr) 110px;

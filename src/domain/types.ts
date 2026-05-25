@@ -61,6 +61,7 @@ export type AppSettings = {
   path: string
   token: string
   passphraseHint: string
+  rememberPassphrase: boolean
   reminderHour: number
   minimumMinutes: number
 }

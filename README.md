@@ -42,6 +42,8 @@ http://192.168.x.x:5173/
 - Token：fine-grained token，只授予目标私库 Contents 读写权限
 - 加密口令：只保存在当前手机输入框中，用于加密/解密数据
 
+默认会自动填入 `snowreflection`、`kaoyan-discipline-data`、`main` 和 `data/kaoyan-discipline.encrypted.json`。如果打开“记住本机口令”，加密口令也会保存在当前浏览器的 localStorage，下次自动填写；不要在公共设备上开启。
+
 未配置 GitHub 时，应用只保存到本机 IndexedDB。配置完整后，新增计划、学习记录、晚复盘会先本地保存，再尝试加密上传。
 
 ## 模块边界

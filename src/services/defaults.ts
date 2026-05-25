@@ -13,12 +13,13 @@ export const todayKey = () => {
 export const createId = () => crypto.randomUUID()
 
 export const defaultSettings: AppSettings = {
-  owner: '',
-  repo: '',
+  owner: 'snowreflection',
+  repo: 'kaoyan-discipline-data',
   branch: 'main',
   path: 'data/kaoyan-discipline.encrypted.json',
   token: '',
   passphraseHint: '',
+  rememberPassphrase: false,
   reminderHour: 22,
   minimumMinutes: 480,
 }
