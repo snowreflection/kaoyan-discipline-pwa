@@ -1,0 +1,18 @@
+{
+  "name": "考研二战自律神器",
+  "short_name": "自律神器",
+  "description": "早计划、学习记录、晚复盘和 GitHub 加密同步。",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f7fbf8",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
